@@ -1,0 +1,134 @@
+#*.iml
+#.gradle
+#/local.properties
+#/.idea/caches
+#/.idea/libraries
+#/.idea/modules.xml
+#/.idea/workspace.xml
+#/.idea/navEditor.xml
+#/.idea/assetWizardSettings.xml
+#.DS_Store
+#/build
+#/captures
+#.externalNativeBuild
+#.cxx
+#local.properties
+
+# ===================================
+# ANDROID STUDIO / INTELLIJ
+# ===================================
+*.iml
+.idea/
+.idea/*
+
+# Keystore files
+*.jks
+*.keystore
+
+# Gradle
+.gradle/
+build/
+**/build/
+local.properties
+.gradle/
+captures/
+output.json
+
+# Jetpack Compose compiler cache
+compose_compiler/
+
+# ===================================
+# ANDROID
+# ===================================
+# APK / AAB / Test artifacts
+*.apk
+*.ap_
+*.aab
+
+# ARTIFACTS
+*.dex
+*.class
+
+# Logs
+*.log
+
+# Android Studio Navigation Temp
+.navigation/
+
+# ===================================
+# GRADLE
+# ===================================
+/.gradle
+/build
+**/build/
+
+# ===================================
+# SIGNING / SECRETS
+# ===================================
+key.properties
+*.pem
+
+# ===================================
+# OPERATING SYSTEM FILES
+# ===================================
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+# ===================================
+# IDE FILES
+# ===================================
+
+# IntelliJ
+*.ipr
+*.iws
+
+# VSCode
+.vscode/
+
+# ===================================
+# KOTLIN / JAVA
+# ===================================
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# ===================================
+# NDK
+# ===================================
+obj/
+.externalNativeBuild/
+
+# CMake
+.cxx/
+
+# ===================================
+# ROOM DATABASE & CACHE
+# ===================================
+*.db
+*.db-shm
+*.db-wal
+
+# ===================================
+# MISC
+# ===================================
+/captures/
+.gradle/
+/local.properties
+*.hprof
+
