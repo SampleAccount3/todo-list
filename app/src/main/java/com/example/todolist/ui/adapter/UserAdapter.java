@@ -1,14 +1,18 @@
 package com.example.todolist.ui.adapter;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.todolist.R;
+import com.example.todolist.listener.OnUserDeleteClickListener;
 import com.example.todolist.model.User;
 
 import java.util.ArrayList;
@@ -17,6 +21,16 @@ import java.util.List;
 public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder> {
 
     private List<User> users = new ArrayList<>();
+    private OnUserDeleteClickListener deleteClickListener;
+
+    public UserAdapter(OnUserDeleteClickListener listener) {
+        this.deleteClickListener = listener;
+    }
+
+    public void setUsers(List<User> userList) {
+        this.users = userList;
+        notifyDataSetChanged();
+    }
 
     @NonNull
     @Override
@@ -29,7 +43,11 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
     @Override
     public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
         User user = users.get(position);
-        holder.tvUserName.setText(position + 1 +"."+ user.getName());
+        holder.tvUserName.setText((position + 1) + ". " + user.getName());
+
+        holder.btnDeleteUser.setOnClickListener(v -> {
+            deleteClickListener.onDeleteClick(user);
+        });
     }
 
     @Override
@@ -37,18 +55,15 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
         return users.size();
     }
 
-    public void setUsers(List<User> userList) {
-        this.users = userList;
-        notifyDataSetChanged();
-    }
-
     static class UserViewHolder extends RecyclerView.ViewHolder {
 
         TextView tvUserName;
+        Button btnDeleteUser;
 
         public UserViewHolder(@NonNull View itemView) {
             super(itemView);
             tvUserName = itemView.findViewById(R.id.tv_user_name);
+            btnDeleteUser = itemView.findViewById(R.id.btn_delete_user);
         }
     }
 }

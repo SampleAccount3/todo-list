@@ -9,11 +9,23 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
-        <Button
-            android:id="@+id/btn_theme"
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switch_theme"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Theme"/>
+            android:text="Theme"
+            android:textColor="?attr/colorOnBackground"
+            app:thumbTint="?attr/colorPrimary"
+            app:trackTint="?attr/colorSurface" />
+
+
+        <!--        <Button-->
+<!--            android:id="@+id/btn_theme"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:textColor="?attr/colorOnBackground"-->
+<!--            android:background="@drawable/bg_rounded_button"-->
+<!--            android:text="Theme"/>-->
 
             <include layout="@layout/user_list_recycler_view" />
 

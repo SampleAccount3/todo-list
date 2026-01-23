@@ -20,5 +20,7 @@ public interface UserDao {
     @Query("DELETE FROM users")
     void deleteAll();
 
+    @Query("DELETE FROM users WHERE id = :userId")
+    void deleteUser(int userId);
 
 }
