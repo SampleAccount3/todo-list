@@ -1,0 +1,23 @@
+<resources>
+    <!-- Dark Mode Colors -->
+    <color name="primary">#1D546D</color> <!-- Deep teal-blue -->
+    <color name="on_primary">#F3F4F4</color> <!-- Light text on primary -->
+    <color name="primary_container">#061E29</color> <!-- Dark navy container -->
+    <color name="on_primary_container">#F3F4F4</color>
+
+    <color name="secondary">#5F9598</color> <!-- Muted aqua -->
+    <color name="on_secondary">#F3F4F4</color>
+    <color name="secondary_container">#1D546D</color>
+    <color name="on_secondary_container">#F3F4F4</color>
+
+    <color name="background">#061E29</color> <!-- Dark navy background -->
+    <color name="on_background">#F3F4F4</color> <!-- Light text -->
+
+    <color name="surface">#1D546D</color> <!-- Surface for cards/dialogs -->
+    <color name="on_surface">#F3F4F4</color>
+
+    <color name="accent">#5F9598</color>
+
+    <color name="error">#CF6679</color> <!-- Material dark error red -->
+    <color name="on_error">#F3F4F4</color>
+</resources>
