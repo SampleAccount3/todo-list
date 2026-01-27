@@ -27,7 +27,12 @@ public class UserRepository {
         return allUsers;
     }
 
+    public void updateUser(int id, String updatedValue){
+        new Thread(() -> userDao.updateUser(id, updatedValue)).start();
+    }
+
     public void deleteUser(int id) {
         new Thread(() -> userDao.deleteUser(id)).start();
     }
+
 }

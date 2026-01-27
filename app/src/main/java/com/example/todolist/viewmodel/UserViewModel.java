@@ -34,7 +34,7 @@ public class UserViewModel extends AndroidViewModel {
 //        return repository.getUser();
 //    }
 //
-//    public void updateUser(String name) {
-//        repository.updateUser(name);
-//    }
+    public void updateUser(int id, String name) {
+        repository.updateUser(id,name);
+    }
 }

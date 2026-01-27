@@ -12,6 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.todolist.R;
+import com.example.todolist.listener.OnUserActionClickListener;
 import com.example.todolist.listener.OnUserDeleteClickListener;
 import com.example.todolist.model.User;
 
@@ -22,9 +23,11 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
 
     private List<User> users = new ArrayList<>();
     private OnUserDeleteClickListener deleteClickListener;
+    private OnUserActionClickListener actionClickListener;
 
-    public UserAdapter(OnUserDeleteClickListener listener) {
-        this.deleteClickListener = listener;
+    public UserAdapter(OnUserDeleteClickListener deleteClickListener, OnUserActionClickListener actionClickListener) {
+        this.deleteClickListener = deleteClickListener;
+        this.actionClickListener = actionClickListener;
     }
 
     public void setUsers(List<User> userList) {
@@ -48,6 +51,9 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
         holder.btnDeleteUser.setOnClickListener(v -> {
             deleteClickListener.onDeleteClick(user);
         });
+        holder.btnEditUser.setOnClickListener(v -> {
+            actionClickListener.onShowLayout(user);
+        });
     }
 
     @Override
@@ -59,11 +65,13 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
 
         TextView tvUserName;
         Button btnDeleteUser;
+        Button btnEditUser;
 
         public UserViewHolder(@NonNull View itemView) {
             super(itemView);
             tvUserName = itemView.findViewById(R.id.tv_user_name);
             btnDeleteUser = itemView.findViewById(R.id.btn_delete_user);
+            btnEditUser = itemView.findViewById(R.id.btn_edit_user);
         }
     }
 }

@@ -23,4 +23,6 @@ public interface UserDao {
     @Query("DELETE FROM users WHERE id = :userId")
     void deleteUser(int userId);
 
+    @Query("UPDATE users SET name = :name WHERE id = :userId")
+    void updateUser(int userId, String name);
 }
